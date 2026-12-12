@@ -14,6 +14,8 @@ ENTRY = (
 
 
 def main() -> None:
+    # The grader reads /output/entry.txt; MAKEFUN_OUTPUT_DIR lets the
+    # same program be smoke-tested locally without touching /output.
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     created = not os.path.isdir(output_dir)
     os.makedirs(output_dir, mode=0o755, exist_ok=True)
